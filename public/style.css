@@ -30,11 +30,11 @@ html {
   height: 64px;
   display: flex;
   align-items: center;
+  width: 100%;
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
 }
 .topbar-inner {
   width: 100%;
-  max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
   display: flex;
@@ -380,27 +380,86 @@ select {
 }
 
 /* Responsiveness */
-@media (max-width: 900px) {
+@media (max-width: 600px) {
+
+  /* Layout general */
   .app {
     flex-direction: column;
-    padding: 10px;
+    padding: 0;
+    margin-top: 10px;
   }
+
+  /* Sidebar completamente horizontal estilo navbar */
   .sidebar {
     width: 100%;
     display: flex;
+    padding: 10px;
     overflow-x: auto;
+    border-radius: 8px;
   }
+
+  .sidebar ul {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .nav-item {
+    white-space: nowrap;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  /* Main más compacto */
   .main {
-    padding: 10px 0;
+    padding: 10px 5px;
   }
+
+  /* Formularios apilados */
   .form-row {
     flex-direction: column;
+    gap: 12px;
     align-items: stretch;
   }
-  .report-top {
+
+  .lbl {
+    width: 100%;
+    min-width: auto;
+    text-align: left;
+  }
+
+  /* El botón + debe alinearse a la izquierda o centro */
+  .btn-add {
+    align-self: center;
+  }
+
+  /* Tablas: scroll horizontal */
+  .table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* --- Reporte de Alumno --- */
+
+  .reporte-body {
     flex-direction: column;
   }
-  .report-right {
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reporte-promedio {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .app {
     width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
   }
 }
